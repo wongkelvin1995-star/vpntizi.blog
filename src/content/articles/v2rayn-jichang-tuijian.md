@@ -16,7 +16,7 @@ topFourNotes:
 keywords: ["v2rayN 机场推荐"]
 aliases: ["v2rayn", "v2ray", "xray", "vmess", "vless", "通用订阅", "windows", "base64"]
 published: 2026-10-20
-updated: 2026-11-08
+updated: 2026-12-02
 related: ["v2rayn-v2rayng-jiaocheng", "clash-jichang-tuijian", "dingyue-daoru-wenti"]
 faq:
   - q: "v2rayN 和 Clash Verge 哪个好？"

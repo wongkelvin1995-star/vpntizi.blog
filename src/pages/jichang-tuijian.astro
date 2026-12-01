@@ -1,4 +1,5 @@
 ---
+import { SITE_UPDATED } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TopFour from '../components/TopFour.astro';
 import AirportCard from '../components/AirportCard.astro';
@@ -47,14 +48,14 @@ const jsonLd = [
 ];
 ---
 <BaseLayout
-  title="机场推荐 2026：新手按需求挑选机场与套餐"
-  description="2026 机场推荐总览：本站重点推荐灵动云、暮光加速、微风网络、飞猫云，第五推荐与更多精选机场另列，并按稳定、便宜、专线、AI、流媒体等需求分类，附新手选机场的五个步骤、推荐顺序如何决定（含推广合作）、价格换算方法和全部机场推荐专题的入口。"
+  title="机场推荐 2027：新手按需求挑选机场与套餐"
+  description="2027 机场推荐总览：本站重点推荐灵动云、暮光加速、微风网络、飞猫云，第五推荐与更多精选机场另列，并按稳定、便宜、专线、AI、流媒体等需求分类，附新手选机场的五个步骤、推荐顺序如何决定（含推广合作）、价格换算方法和全部机场推荐专题的入口。"
   path={path}
   jsonLd={jsonLd}
   breadcrumbs={[{ name: '首页', href: '/' }, { name: '机场推荐', href: path }]}
 >
-  <h1>2026 机场推荐：先看需求，再挑机场</h1>
-  <p class="meta">资料更新：{LAST_REVIEWED} · 共收录 {airports.length} 家机场</p>
+  <h1>2027 机场推荐：先看需求，再挑机场</h1>
+  <p class="meta">页面更新：{SITE_UPDATED} · 资料整理：{LAST_REVIEWED} · 共收录 {airports.length} 家机场</p>
   <p>“机场”是提供多节点订阅的代理服务，也就是按月订阅的付费梯子，需要配合客户端使用。不同人需要的机场差别很大：只查资料、用 AI 的人每月 30 GB 就够，追剧的人可能要 200 GB 以上。所以这页不给一个笼统的“最好”，而是先给出本站重点推荐的四家，再按需求把你带到对应的专题页。</p>
 
   <TopFour heading="本站重点推荐：前四家机场" showTable />

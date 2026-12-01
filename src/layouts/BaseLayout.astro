@@ -3,7 +3,7 @@ import { jsonForScript } from '../lib/json';
 import '@fontsource/nunito/latin-700.css';
 import '@fontsource/nunito/latin-800.css';
 import '../styles/global.css';
-import { SITE, NAV, FOOTER_LINKS } from '../data/site';
+import { SITE, NAV, NAV_MORE, FOOTER_LINKS } from '../data/site';
 import { airports } from '../lib/airports';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import PromoBox from '../components/PromoBox.astro';
@@ -83,8 +83,14 @@ const allLd = [...(crumbLd ? [crumbLd] : []), ...jsonLd];
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="菜单" title="菜单"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
       <nav id="site-nav" class="nav" aria-label="主导航">
         {NAV.map((n) => (
-          <a href={n.href} aria-current={(n.href === '/' ? current === '/' : current.startsWith(n.href)) ? 'page' : undefined}>{n.label}</a>
+          <a href={n.href} aria-current={(n.href === '/' ? current === '/' : !n.href.includes('#') && current.startsWith(n.href)) ? 'page' : undefined}>{n.label}</a>
         ))}
+        <div class="nav-more">
+          <button class="nav-more-btn" type="button" aria-expanded="false" aria-controls="nav-more-list">更多栏目</button>
+          <div class="nav-more-list" id="nav-more-list">
+            {NAV_MORE.map((n) => <a href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>)}
+          </div>
+        </div>
       </nav>
       <div class="social" aria-label="搜索、社群与源码">
         <button class="social-btn search" type="button" data-open-search title="站内中文搜索" aria-label="打开站内搜索">
@@ -138,7 +144,7 @@ const allLd = [...(crumbLd ? [crumbLd] : []), ...jsonLd];
         </div>
         <div>
           <h2>常用入口</h2>
-          <ul>{NAV.slice(1).map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+          <ul>{[...NAV.slice(1), ...NAV_MORE].map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
         </div>
         <div>
           <h2>站点信息</h2>
@@ -172,7 +178,14 @@ const allLd = [...(crumbLd ? [crumbLd] : []), ...jsonLd];
       const open = n?.classList.toggle('open');
       t.setAttribute('aria-expanded', String(!!open));
     });
+    // “更多栏目”下拉：点按钮开关，点外面或按 Esc 关闭（宽屏；窄屏菜单里直接列出）
+    const mb = document.querySelector<HTMLButtonElement>('.nav-more-btn');
+    const mw = mb?.parentElement;
+    const setMore = (open: boolean) => { mw?.classList.toggle('open', open); mb?.setAttribute('aria-expanded', String(open)); };
+    mb?.addEventListener('click', (e) => { e.stopPropagation(); setMore(!mw?.classList.contains('open')); });
+    document.addEventListener('click', (e) => { if (mw?.classList.contains('open') && !mw.contains(e.target as Node)) setMore(false); });
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mw?.classList.contains('open')) { setMore(false); mb?.focus(); return; }
       if (e.key === 'Escape' && n?.classList.contains('open')) { n.classList.remove('open'); t?.setAttribute('aria-expanded', 'false'); t?.focus(); }
     });
   </script>

@@ -16,7 +16,7 @@ topFourNotes:
 keywords: ["梯子怎么选", "新手买梯子"]
 aliases: ["梯子推荐", "梯子", "翻墙", "vpn推荐", "好用的梯子", "新手", "第一次"]
 published: 2026-10-20
-updated: 2026-11-08
+updated: 2026-12-02
 related: ["vpn-jichang-qubie", "kexue-shangwang-gongju", "pianyi-jichang-tuijian", "yinsi-anquan-falv"]
 faq:
   - q: "免费梯子能用吗？"

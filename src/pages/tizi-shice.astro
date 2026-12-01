@@ -1,0 +1,108 @@
+---
+/**
+ * 梯子实测专区：集中展示 src/data/shice.ts 里的全部公开实测记录（最新的在前）。
+ * 新增实测只要在 shice.ts 加一条记录，这里和对应品牌资料页都会自动显示。
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShiceReport from '../components/ShiceReport.astro';
+import { visibleShice, type ShiceRecord } from '../data/shice';
+import { airports, airportUrl, shortName } from '../lib/airports';
+import { SITE, SITE_UPDATED } from '../data/site';
+
+const path = '/tizi-shice/';
+const UPDATED = SITE_UPDATED;
+const records = visibleShice();
+const byId = (id: string) => airports.find((a) => a.id === id)!;
+const latest = records[0];
+const nodeCount = (r: ShiceRecord) => r.regions.reduce((n, g) => n + (g.nodes ?? 0), 0);
+const where = (r: ShiceRecord) => r.location ?? r.tool.match(/测试端：([^，）]+)/)?.[1] ?? '未注明';
+const what = (r: ShiceRecord) => (r.kind === 'latency' ? '客户端节点延迟' : r.kind === 'online' ? '节点在线检查' : `订阅测速：${r.items.slice(0, 3).join('、')}`);
+const when = (r: ShiceRecord) => (r.peak == null ? '未注明' : `${r.time.replace('（北京时间）', '')}${r.peak ? '（晚高峰）' : ''}`);
+const anchor = (r: ShiceRecord) => `shice-${r.airportId}-${r.date}`;
+const fmtDate = (d: string) => d.replace(/^(\d{4})-0?(\d{1,2})-0?(\d{1,2})$/, '$1年$2月$3日');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: '梯子实测专区',
+    url: SITE.url + path,
+    inLanguage: 'zh-CN',
+    dateModified: UPDATED,
+    isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url + '/' },
+  },
+];
+---
+<BaseLayout
+  title="梯子实测：机场节点延迟与测速记录（站长自测）"
+  description="梯子实测专区：站长自测的机场节点数据，逐条写明测试日期、地点与网络、使用套餐和测试方式。最新一条是 2026-11-29 广州联通下灵动云“穿云”套餐 60 个节点的客户端延迟，另有暮光加速、无忧的晚高峰测速记录，并附读数说明与实测规则，数字只照录截图。"
+  path={path}
+  breadcrumbs={[{ name: '首页', href: '/' }, { name: '梯子实测', href: path }]}
+  jsonLd={jsonLd}
+  updated={new Date(UPDATED)}
+>
+  <div class="prose" style="max-width:900px">
+    <h1>梯子实测专区：站长自测的节点延迟与速度记录</h1>
+    <p class="shice-meta">
+      <span>页面更新：<time datetime={UPDATED}>{fmtDate(UPDATED)}</time></span>
+      <span>最新一次测试：{fmtDate(latest.date)}（{shortName(byId(latest.airportId))}，{where(latest)}）</span>
+      <span>共 {records.length} 条公开记录</span>
+    </p>
+    <p>这里集中放本站站长自己测的梯子（机场）数据。每条记录都写清测试日期、测试地点与网络、使用的套餐和测试方式；数字只照录截图上能看到的内容，不用模拟或随机数字冒充实时测速，截图经过整理的也会写明。</p>
+    <p class="notice" role="note">本站与部分品牌有推广合作（包括灵动云）。这些实测由站长自己完成，不是第三方独立测试，一次测试只代表那一天、那个网络下的情况。本站的推荐顺序是编辑设定，不是按这些测试排名，详见<a href="/tuiguang-pilu/">推广披露与推荐方法</a>。</p>
+
+    <h2>实测记录一览</h2>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>测试日期</th><th>品牌</th><th>地点与网络</th><th>使用套餐</th><th>测试内容</th><th>节点数</th><th>时段</th></tr></thead>
+        <tbody>
+          {records.map((r) => (
+            <tr>
+              <td class="num"><a href={`#${anchor(r)}`}>{r.date}</a></td>
+              <td><a href={airportUrl(byId(r.airportId))}>{shortName(byId(r.airportId))}</a></td>
+              <td>{where(r)}</td>
+              <td>{r.plan ?? '未注明'}</td>
+              <td style="white-space:normal;min-width:10em">{what(r)}</td>
+              <td class="num">{nodeCount(r) || '—'}</td>
+              <td>{when(r)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">下载速度、上传速度只有部分记录测过；没测的项目在各条记录里会写明“未测”，不做估算。</p>
+  </div>
+
+  <div style="max-width:980px">
+    {records.map((r) => <ShiceReport record={r} name={shortName(byId(r.airportId))} anchor={anchor(r)} showNodes />)}
+  </div>
+
+  <div class="prose" style="max-width:900px">
+    <h2>怎么看这些实测数字</h2>
+    <ul>
+      <li><strong>延迟不等于速度。</strong>延迟是连接的反应时间，影响网页打开、聊天和游戏的“跟手感”；看视频、下载文件更看下载速度。</li>
+      <li><strong>不同测试方式的数字不能放在一起比。</strong>灵动云这条是官方客户端里显示的延迟；暮光加速、无忧两条是订阅测速工具测出的 TLS 握手 / HTTPS 延迟，口径不同，后者通常高得多。</li>
+      <li><strong>客户端显示的延迟偏“好看”。</strong>它常常只量到入口（中转）服务器，不是到海外出口的完整往返，适合比较同一套餐里各节点的相对快慢。</li>
+      <li><strong>时段很重要。</strong>20:00–23:00 晚高峰最容易拥堵，晚高峰测出来的结果更接近日常体验；没写时段的记录，不能代表晚高峰。</li>
+      <li><strong>换个地方、换个运营商，结果就会不同。</strong>这里的记录分别来自广州联通和珠海联通，其他城市、电信或移动网络可能差别很大。</li>
+      <li><strong>一家的结果不能套用到别家。</strong>每条记录只代表对应品牌、对应套餐。</li>
+    </ul>
+
+    <h2>本站实测的规则</h2>
+    <ol>
+      <li>只照录截图上能看到的数字，平均值按截图里的逐节点数值计算，不估算、不补全。</li>
+      <li>截图经过整理（例如由 AI 汇总排版成一张图）的，页面会标明“整理汇总图”，并核对图中数字前后一致。</li>
+      <li>截图里的 IP 地址、账号和订阅链接一律不公开。</li>
+      <li>写清测试日期、地点与网络、套餐、测试方式和时段；不知道的项目写“未注明”。</li>
+      <li>新的实测会按同样格式加在本页，并同步显示在对应品牌的资料页。</li>
+    </ol>
+
+    <h2>相关页面</h2>
+    <ul>
+      {[...new Set(records.map((r) => r.airportId))].map((id) => <li><a href={`${airportUrl(byId(id))}#shice`}>{shortName(byId(id))}资料页与实测</a></li>)}
+      <li><a href="/jichang-yanchi-wendingxing/">机场延迟与稳定性怎么看</a></li>
+      <li><a href="/tools/guzhang-paicha/">连不上、速度慢的排查工具</a></li>
+      <li><a href="/jichang-paihangbang/">梯子排行榜：34 家机场完整名单</a></li>
+    </ul>
+  </div>
+</BaseLayout>

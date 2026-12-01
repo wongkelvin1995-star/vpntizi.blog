@@ -12,6 +12,10 @@ export interface RegionResult {
   online?: number;
   /** 在线检查类记录：倍率 */
   rate?: string;
+  /** 客户端延迟类记录：客户端显示的平均延迟（毫秒，按逐节点数值计算）、范围与逐节点数值 */
+  avgLatency?: number;
+  latencyRange?: [number, number];
+  values?: number[];
   /** 可选：平均下载速度（MB/s，按截图数值计算，不含失效节点）与范围 */
   avgSpeed?: number;
   speedRange?: [number, number];
@@ -21,16 +25,22 @@ export interface RegionResult {
 
 export interface ShiceRecord {
   airportId: string;
-  /** speed = 延迟 / 速度 / 解锁测试；online = 只检查节点是否在线 */
-  kind?: 'speed' | 'online';
+  /** speed = 延迟 / 速度 / 解锁测试；online = 只检查节点是否在线；latency = 客户端显示的节点延迟 */
+  kind?: 'speed' | 'online' | 'latency';
   /** 暂不展示（例如等待替换为测速工具导出的原始截图） */
   hidden?: boolean;
   /** raw = 测速工具导出的原始截图（默认）；summary = 站长根据测试结果整理的汇总图，页面会明确标注 */
   imageType?: 'raw' | 'summary';
   date: string;
   time: string;
-  /** 是否在 20:00–23:00 晚高峰 */
-  peak: boolean;
+  /** 是否在 20:00–23:00 晚高峰；不知道时段就不填（页面显示“时段未注明”） */
+  peak?: boolean;
+  /** 测试地点与网络（运营商） */
+  location?: string;
+  /** 测试用的套餐 */
+  plan?: string;
+  /** 汇总图的来源说明（例如由 AI 按截图排版），有则替换默认说明 */
+  imageNote?: string;
   image: string;
   width: number;
   height: number;
@@ -41,6 +51,35 @@ export interface ShiceRecord {
 }
 
 export const SHICE: ShiceRecord[] = [
+  {
+    airportId: 'lingdongyun',
+    kind: 'latency',
+    imageType: 'summary',
+    imageNote: '本节配图是站长把灵动云官方客户端的节点延迟截图交给 AI 汇总排版后的整理图，不是客户端的原始截图。统计口径：去掉重复截图、“自动选择”“故障转移”和 DIRECT，只统计能读到延迟的实际节点。本站核对过图中 60 个节点的数字与各地区平均值、总平均值是否一致；测试过程没有第三方独立核实。',
+    date: '2026-11-29',
+    time: '具体时段未注明',
+    location: '广州 · 中国联通',
+    plan: '穿云（年付 ¥99，每月 70GB）',
+    image: '/images/shice/lingdongyun-2026-11-29.webp',
+    width: 1024,
+    height: 768,
+    tool: '灵动云官方客户端的节点延迟显示',
+    items: ['客户端节点延迟'],
+    regions: [
+      { region: '新加坡', nodes: 10, avgLatency: 11.7, latencyRange: [10, 18], values: [11, 11, 11, 10, 11, 11, 11, 12, 11, 18], note: '客户端显示的延迟最低；9 个节点在 10–12ms，新加坡10 为 18ms' },
+      { region: '香港', nodes: 20, avgLatency: 27.1, latencyRange: [26, 29], values: [26, 26, 27, 26, 27, 29, 27, 28, 26, 27, 26, 29, 27, 27, 27, 27, 28, 28, 28, 26], note: '节点最多（20 个），全部在 26–29ms，彼此差别很小' },
+      { region: '台湾', nodes: 10, avgLatency: 36.6, latencyRange: [34, 39], values: [34, 38, 35, 34, 39, 35, 37, 38, 37, 39], note: '34–39ms，各节点接近' },
+      { region: '日本', nodes: 10, avgLatency: 48.8, latencyRange: [46, 52], values: [51, 46, 48, 47, 51, 52, 49, 47, 46, 51], note: '46–52ms' },
+      { region: '美国', nodes: 10, avgLatency: 99.5, latencyRange: [96, 103], values: [100, 98, 100, 101, 98, 100, 103, 100, 96, 99], note: '96–103ms，明显高于亚洲节点，需要美区 IP 时再用' },
+    ],
+    findings: [
+      '2026-11-29，站长在广州联通网络下用“穿云”套餐打开灵动云官方客户端，统计到 60 个能读到延迟的节点：香港 20 个，新加坡、台湾、日本、美国各 10 个。',
+      '客户端显示的平均延迟：新加坡 11.7ms、香港 27.1ms、台湾 36.6ms、日本 48.8ms、美国 99.5ms；60 个节点总平均 41.8ms，最低 10ms（新加坡4），最高 103ms（美国7）。',
+      '同一地区内各节点差别很小（香港 20 个节点都在 26–29ms），统计到的节点里没有明显偏高的异常值；日常浏览可优先选新加坡、香港、台湾，需要美区 IP 时再用美国节点。',
+      '这组数字是客户端里的延迟显示，不是下载速度，也不等于到海外的完整往返时间：广州到新加坡的光纤往返一般在 30ms 以上，客户端显示 11ms 左右，更可能是到入口（中转）服务器的时间。它适合比较同一套餐里各节点的相对快慢，不适合拿去和别家的“ping 值”直接比较。',
+      '本次没有测下载 / 上传速度、晚高峰表现和流媒体、AI 解锁；结果只代表灵动云“穿云”套餐在这一天、这个网络下的情况，不能套用到其他品牌。',
+    ],
+  },
   {
     airportId: 'lingdongyun',
     hidden: true, // 2026-10-23：改为标注“整理汇总图”展示；等站长确认图中数字与原始测试结果一致后，删除这一行即可上线
@@ -143,3 +182,5 @@ export const SHICE: ShiceRecord[] = [
 ];
 
 export const shiceFor = (id: string) => SHICE.filter((s) => s.airportId === id && !s.hidden);
+/** “梯子实测”专区：全部公开记录，最新的在前 */
+export const visibleShice = () => SHICE.filter((s) => !s.hidden).sort((x, y) => y.date.localeCompare(x.date));

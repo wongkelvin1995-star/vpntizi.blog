@@ -16,7 +16,7 @@ topFourNotes:
 keywords: ["Clash 机场推荐", "Clash Verge 机场推荐", "机场推荐 Clash"]
 aliases: ["clash", "clash verge", "verge", "mihomo", "clash meta", "规则", "分流", "yaml", "小猫咪"]
 published: 2026-10-20
-updated: 2026-11-08
+updated: 2026-12-02
 related: ["clash-verge-jiaocheng", "clashparty-jiaocheng", "dingyue-daoru-wenti"]
 faq:
   - q: "原版 Clash 停更了，还能用吗？"

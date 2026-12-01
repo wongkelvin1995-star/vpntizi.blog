@@ -100,4 +100,13 @@ export const KEYWORD_MAP: KeywordTarget[] = [
   // —— 2026-11-08 榜单怎么看 / 哪个梯子好用 ——
   { keyword: '哪个梯子好用', core: '哪个梯子好用', url: '/nage-tizi-haoyong/', intent: '评估类：没有绝对最好，先看懂榜单再按需求选' },
   { keyword: '机场榜单怎么看', core: '机场榜单怎么看', url: '/nage-tizi-haoyong/', intent: '怎么判断榜单可信：排序依据、推广披露、数据日期' },
+  // —— 2026-12-02 V3.0：2027 年度词、梯子排行榜、梯子实测（完整 100 词映射见 docs/seo-2027/KEYWORD-MAPPING-2027.md） ——
+  { keyword: '梯子推荐 2027', core: '梯子推荐', url: '/', intent: '带年份的时效搜索：首页标题“梯子推荐2027”承接' },
+  { keyword: '2027 梯子推荐', core: '梯子推荐', url: '/', intent: '同上' },
+  { keyword: '好用的梯子', core: '好用', url: '/', intent: '泛需求：首页标题“好用、稳定、便宜的VPN梯子指南”承接；问句“哪个梯子好用”归 /nage-tizi-haoyong/' },
+  { keyword: '机场推荐 2027', core: '机场推荐', url: '/jichang-tuijian/', intent: '带年份的时效搜索' },
+  { keyword: '2027 机场推荐', core: '机场推荐', url: '/jichang-tuijian/', intent: '同上' },
+  { keyword: '梯子排行榜', core: '梯子排行榜', url: '/jichang-paihangbang/', intent: '查看完整名单（编辑设定的展示顺序，不是测速排名）' },
+  { keyword: '梯子实测', core: '梯子实测', url: '/tizi-shice/', intent: '看站长自测的节点延迟、速度数据' },
+  { keyword: '梯子测速', core: '测速', url: '/tizi-shice/', intent: '同上：按测试日期、地点与网络查看测速记录' },
 ];

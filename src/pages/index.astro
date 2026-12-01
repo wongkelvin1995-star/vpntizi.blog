@@ -6,7 +6,7 @@ import CompareTable from '../components/CompareTable.astro';
 import LingdongFeature from '../components/LingdongFeature.astro';
 import FaqList from '../components/FaqList.astro';
 import DeeperReading from '../components/DeeperReading.astro';
-import { SITE } from '../data/site';
+import { SITE, SITE_UPDATED, fmtCN } from '../data/site';
 import { topFive, featuredPicks, airports, LAST_REVIEWED, fmtCNY, monthlyEquivalent, pricePerGB } from '../lib/airports';
 import { getArticles } from '../lib/content';
 import { TOOLS } from '../data/tools';
@@ -24,7 +24,7 @@ const CAT_LINKS = [
   { href: '/tools/', label: '实用工具', n: TOOLS.length },
 ];
 
-const HOME_UPDATED = '2026-10-31';
+const HOME_UPDATED = SITE_UPDATED;
 
 // —— 章节里用到的数据，全部由机场资料计算 ——
 const ld = airports.find((a) => a.id === 'lingdongyun')!;
@@ -64,7 +64,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'VPN梯子推荐指南2026：从选机场到连上网，一站讲清楚',
+    name: '2027梯子推荐与VPN梯子选购指南',
     url: SITE.url + '/',
     inLanguage: 'zh-CN',
     dateModified: HOME_UPDATED,
@@ -85,16 +85,17 @@ const jsonLd = [
 ];
 ---
 <BaseLayout
-  title="VPN梯子推荐指南2026：从选机场到连上网，一站讲清楚"
-  description="VPN梯子推荐指南2026：新手梯子导航，从机场与 VPN 的区别讲起，说明机场选择标准、套餐与每GB价格比较、节点地区、Clash 等客户端安装、订阅导入和故障排查，附 34 家机场资料与 5 个免费实用工具，前几位推荐含推广合作，非测速排名。"
+  title="梯子推荐2027｜好用、稳定、便宜的VPN梯子指南"
+  description="2027梯子推荐与选购指南，整理热门VPN梯子、稳定梯子、便宜梯子及套餐价格对比，提供节点线路、客户端教程、网络实测与新手使用指南。收录 34 家机场的月付价、年付折合月价与每GB价格，资料逐家注明整理日期，推荐顺序含推广合作，已在站内披露。"
   path="/"
   jsonLd={jsonLd}
 >
   <section class="hb-hero" aria-labelledby="hero-h">
-    <p class="kicker">新手学堂 · 机场资料更新于 {LAST_REVIEWED}</p>
-    <h1 id="hero-h">VPN梯子推荐指南2026：从选机场到<em>连上网</em>，一站讲清楚</h1>
+    <p class="kicker">新手学堂 · 本站更新于 {fmtCN(SITE_UPDATED)} · 机场资料整理于 {LAST_REVIEWED}</p>
+    <h1 id="hero-h">2027<em>梯子推荐</em>与VPN梯子选购指南</h1>
+    <p class="hero-lead">梯子就是常说的 VPN 梯子、机场订阅。本站整理了 {airports.length} 家机场的套餐价格、线路和客户端资料：第一次买先看<a href="/tizi-tuijian/">梯子怎么选</a>，看重不掉线看<a href="/wending-jichang-tuijian/">稳定梯子推荐</a>，预算有限看<a href="/pianyi-jichang-tuijian/">便宜梯子推荐</a>，也可以先看站长自测的<a href="/tizi-shice/">梯子实测数据</a>。</p>
     <dl class="byline">
-      <div><dt>更新日期</dt><dd><time datetime={HOME_UPDATED}>2026年10月31日</time></dd></div>
+      <div><dt>更新日期</dt><dd><time datetime={HOME_UPDATED}>{fmtCN(HOME_UPDATED)}</time></dd></div>
       <div><dt>作者</dt><dd><a href="/guanyu/">VPN梯子指南编辑部</a></dd></div>
       <div><dt>适合人群</dt><dd>VPN新手、机场订阅用户、Clash初学者、需要比较套餐的用户</dd></div>
     </dl>
@@ -127,11 +128,11 @@ const jsonLd = [
 
     <div>
       <section class="chapter preface" aria-labelledby="pre-h">
-        <h2 id="pre-h"><span class="pre-label">前言</span>2026年，新手应该如何选择VPN和机场？</h2>
+        <h2 id="pre-h"><span class="pre-label">前言</span>2027年，新手应该如何选择梯子（VPN 和机场）？</h2>
         <div class="preface-body">
-          <p>进入2026年，VPN、梯子和机场服务依然是网络连接、远程办公、跨境学习和国际网络访问中经常被讨论的话题。</p>
+          <p>即将进入2027年，梯子——也就是 VPN 和机场服务——依然是网络连接、远程办公、跨境学习和国际网络访问中经常被讨论的话题。</p>
           <p>对于第一次接触机场服务的用户而言，最令人困惑的通常不是购买套餐，而是<a href="#ch-standard">什么样才算好用的梯子</a>，以及购买之后不知道该如何使用：<a href="#ch-basics">机场与VPN有什么区别</a>？<a href="#traffic">100GB流量够不够</a>？<a href="#clash">Clash是什么</a>？<a href="#ch-import">订阅链接应该在哪里导入</a>？<a href="#ch-fix">为什么客户端显示连接成功，网页却打不开</a>？</p>
-          <p>这篇《VPN梯子推荐指南2026》将从<a href="#ch-basics">基础概念</a>开始，介绍<a href="#ch-standard">机场选择标准</a>、<a href="#ch-plans">套餐比较</a>、<a href="#ch-nodes">节点地区</a>、<a href="#ch-clients">客户端安装</a>、<a href="#ch-import">订阅导入</a>和<a href="#ch-fix">故障排查</a>，帮助初学者建立完整的使用流程。</p>
+          <p>这篇《2027梯子推荐与VPN梯子选购指南》将从<a href="#ch-basics">基础概念</a>开始，介绍<a href="#ch-standard">机场选择标准</a>、<a href="#ch-plans">套餐比较</a>、<a href="#ch-nodes">节点地区</a>、<a href="#ch-clients">客户端安装</a>、<a href="#ch-import">订阅导入</a>和<a href="#ch-fix">故障排查</a>，帮助初学者建立完整的使用流程。</p>
           <p class="notice">需要注意，网络服务的可用性会受到地区、运营商、网络环境和服务商配置影响。使用相关服务前，应了解所在地的法律法规及网络使用规定，详见<a href="/yinsi-anquan-falv/">隐私、安全与法律注意事项</a>。</p>
         </div>
       </section>

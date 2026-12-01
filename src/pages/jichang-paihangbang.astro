@@ -1,4 +1,5 @@
 ---
+import { SITE_UPDATED } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Disclosure from '../components/Disclosure.astro';
 import AffButton from '../components/AffButton.astro';
@@ -25,14 +26,14 @@ const faq = [
 ];
 ---
 <BaseLayout
-  title="机场排行榜：34 家机场完整名单与资料"
-  description="机场排行榜完整名单：收录 34 家机场，前五固定为本站重点推荐展示（含推广合作，不是测速排名），其余 29 家按资料进度排列，表格逐家列出核实状态、起步折合月价、线路类型、资料日期、注册入口与优惠码，点名称可查看套餐表、节点地区和购买限制。"
+  title="梯子排行榜2027：34 家机场完整名单与资料"
+  description="梯子排行榜2027：收录 34 家机场（梯子）完整名单。前五为本站重点推荐，第 6–15 位为编辑精选，其余 19 家按资料进度排列；都是编辑设定的展示顺序，含推广合作，不是测速排名。表格逐家列出核实状态、起步折合月价、线路类型、资料日期与注册入口。"
   path={path}
   jsonLd={jsonLd}
-  breadcrumbs={[{ name: '首页', href: '/' }, { name: '完整榜单', href: path }]}
+  breadcrumbs={[{ name: '首页', href: '/' }, { name: '梯子排行榜', href: path }]}
 >
-  <h1>机场排行榜：{airports.length} 家机场完整名单</h1>
-  <p class="meta">资料更新：{LAST_REVIEWED} · 前五固定 · 其余 {airports.length - 5} 家按资料进度展示</p>
+  <h1>梯子排行榜2027：{airports.length} 家机场完整名单</h1>
+  <p class="meta">页面更新：{SITE_UPDATED} · 资料整理：{LAST_REVIEWED} · 前五为重点推荐，第 6–15 位为编辑精选，其余 {airports.length - 15} 家按资料进度展示</p>
   <Disclosure />
   <p style="margin-top:1rem">下表是本站收录的 {airports.length} 家梯子（机场）完整名单，排列顺序为本站推荐位顺序，不是测速排名。点击名称进入独立资料页，可以查看套餐表、节点地区、协议与客户端、AI 与流媒体兼容性、适用与不适用人群、购买限制和资料说明。想先了解怎么挑，请看 <a href="/jichang-tuijian/">机场推荐总览</a>。</p>
 

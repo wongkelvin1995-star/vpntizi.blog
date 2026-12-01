@@ -1039,7 +1039,7 @@
     },
     {
       "id": "yinxingren",
-      "rank": 6,
+      "rank": 8,
       "name": "隐形人",
       "nameEn": "YinXingRen",
       "aliases": [
@@ -1194,7 +1194,7 @@
     },
     {
       "id": "feiv",
-      "rank": 7,
+      "rank": 6,
       "name": "飞V",
       "nameEn": "FeiV",
       "aliases": [
@@ -1398,7 +1398,7 @@
     },
     {
       "id": "tiziyun",
-      "rank": 8,
+      "rank": 9,
       "name": "梯子云 LadderCloud",
       "nameEn": "LadderCloud",
       "aliases": [
@@ -1553,7 +1553,7 @@
     },
     {
       "id": "wavenet",
-      "rank": 9,
+      "rank": 7,
       "name": "浪网 WaveNet",
       "nameEn": "WaveNet",
       "aliases": [
@@ -1654,7 +1654,7 @@
     },
     {
       "id": "xingdaomeng",
-      "rank": 10,
+      "rank": 16,
       "name": "星岛梦 StarDream",
       "nameEn": "StarDream",
       "aliases": [
@@ -1828,7 +1828,7 @@
     },
     {
       "id": "guangsuyun",
-      "rank": 11,
+      "rank": 17,
       "name": "光速云 LightSpeed",
       "nameEn": "LightSpeed",
       "aliases": [
@@ -1986,7 +1986,7 @@
     },
     {
       "id": "weituyun",
-      "rank": 12,
+      "rank": 13,
       "name": "唯兔云（V2云）",
       "nameEn": "WeiTuYun",
       "aliases": [
@@ -2229,7 +2229,7 @@
     },
     {
       "id": "u1s1",
-      "rank": 13,
+      "rank": 18,
       "name": "U1S1（有一说一）",
       "nameEn": "U1S1",
       "aliases": [
@@ -2403,7 +2403,7 @@
     },
     {
       "id": "jilianyun",
-      "rank": 14,
+      "rank": 19,
       "name": "极连云",
       "nameEn": "JiLianYun",
       "aliases": [
@@ -2487,7 +2487,7 @@
     },
     {
       "id": "quanqiuyun",
-      "rank": 15,
+      "rank": 12,
       "name": "全球云",
       "nameEn": "QuanQiuYun",
       "aliases": [
@@ -2699,7 +2699,7 @@
     },
     {
       "id": "guangnianti",
-      "rank": 16,
+      "rank": 20,
       "name": "光年梯",
       "nameEn": "GuangNianTi",
       "aliases": [
@@ -2800,7 +2800,7 @@
     },
     {
       "id": "sogoyun",
-      "rank": 17,
+      "rank": 21,
       "name": "Sogo云",
       "nameEn": "Sogo",
       "aliases": [
@@ -2982,7 +2982,7 @@
     },
     {
       "id": "yuzhouyun",
-      "rank": 18,
+      "rank": 22,
       "name": "宇宙云 YuZhou",
       "nameEn": "YuZhou",
       "aliases": [
@@ -3138,7 +3138,7 @@
     },
     {
       "id": "ermaoyun",
-      "rank": 19,
+      "rank": 23,
       "name": "二猫云 2mao",
       "nameEn": "2mao",
       "aliases": [
@@ -3292,7 +3292,7 @@
     },
     {
       "id": "yifanyun",
-      "rank": 20,
+      "rank": 24,
       "name": "一翻云 1fly",
       "nameEn": "1fly",
       "aliases": [
@@ -3443,7 +3443,7 @@
     },
     {
       "id": "edgenova",
-      "rank": 21,
+      "rank": 25,
       "name": "边缘节点 EdgeNova",
       "nameEn": "EdgeNova",
       "aliases": [
@@ -3634,7 +3634,7 @@
     },
     {
       "id": "kexinyun",
-      "rank": 22,
+      "rank": 26,
       "name": "可信云",
       "nameEn": "KeXin",
       "aliases": [
@@ -3790,7 +3790,7 @@
     },
     {
       "id": "sujie",
-      "rank": 23,
+      "rank": 27,
       "name": "速界 SuJie",
       "nameEn": "SuJie",
       "aliases": [
@@ -3946,7 +3946,7 @@
     },
     {
       "id": "kuaili",
-      "rank": 24,
+      "rank": 28,
       "name": "快狸 KuaiLi",
       "nameEn": "KuaiLi",
       "aliases": [
@@ -4101,7 +4101,7 @@
     },
     {
       "id": "wuyou",
-      "rank": 25,
+      "rank": 10,
       "name": "无忧",
       "nameEn": "WuYou",
       "aliases": [
@@ -4257,7 +4257,7 @@
     },
     {
       "id": "lingmao",
-      "rank": 26,
+      "rank": 14,
       "name": "灵猫",
       "nameEn": "SpiritCat",
       "aliases": [
@@ -4361,7 +4361,7 @@
     },
     {
       "id": "flashleap",
-      "rank": 27,
+      "rank": 15,
       "name": "闪跃 FlashLeap",
       "nameEn": "FlashLeap",
       "aliases": [
@@ -4503,7 +4503,7 @@
     },
     {
       "id": "feiwei",
-      "rank": 28,
+      "rank": 11,
       "name": "飞为（Firefly）",
       "nameEn": "Firefly",
       "aliases": [

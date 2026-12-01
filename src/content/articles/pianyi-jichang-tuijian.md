@@ -16,7 +16,7 @@ topFourNotes:
 keywords: ["便宜机场推荐", "便宜稳定机场", "高性价比机场推荐", "性价比机场"]
 aliases: ["便宜", "低价", "性价比", "省钱", "实惠", "学生", "白菜价", "每gb"]
 published: 2026-10-20
-updated: 2026-11-08
+updated: 2026-12-02
 related: ["jichang-liuliang-guji", "anliang-jifei-jichang", "wending-jichang-tuijian"]
 faq:
   - q: "几块钱一个月的机场能用吗？"

@@ -16,7 +16,7 @@ topFourNotes:
 keywords: ["按量计费机场"]
 aliases: ["按量", "不限时", "流量包", "一次性", "不过期", "备用", "低频"]
 published: 2026-10-20
-updated: 2026-11-08
+updated: 2026-12-02
 related: ["jichang-liuliang-guji", "pianyi-jichang-tuijian", "wending-jichang-tuijian"]
 faq:
   - q: "按量计费的流量真的永不过期吗？"

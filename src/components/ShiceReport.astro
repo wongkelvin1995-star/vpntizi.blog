@@ -1,28 +1,53 @@
 ---
-/** 品牌资料页：站长实测（截图 + 按地区汇总 + 结论） */
+/** 站长实测（截图 + 按地区汇总 + 结论）：品牌资料页与“梯子实测”专区共用 */
 import type { ShiceRecord } from '../data/shice';
-interface Props { record: ShiceRecord; name: string }
-const { record: r, name } = Astro.props;
+interface Props {
+  record: ShiceRecord;
+  name: string;
+  /** 区块锚点；同一页放多条记录时要互不相同 */
+  anchor?: string;
+  /** 专区页：展开逐节点数值表（只有记录里带 values 时才显示） */
+  showNodes?: boolean;
+}
+const { record: r, name, anchor = 'shice', showNodes = false } = Astro.props;
 const hasSpeed = r.regions.some((g) => g.avgSpeed != null);
 const hasNodes = r.regions.some((g) => g.nodes != null);
 const isOnline = r.kind === 'online';
+const isLatency = r.kind === 'latency';
 const isSummary = r.imageType === 'summary';
 const imgWord = isSummary ? '整理汇总图' : '截图';
 const totalNodes = r.regions.reduce((n, g) => n + (g.nodes ?? 0), 0);
 const totalOnline = r.regions.reduce((n, g) => n + (g.online ?? 0), 0);
-const title = isOnline ? `本站检查：${name}节点在线情况（${r.date}）` : `本站实测：${name}节点测试（${r.date}）`;
+const allValues = r.regions.flatMap((g) => g.values ?? []);
+const overall = allValues.length ? Math.round((allValues.reduce((s, v) => s + v, 0) / allValues.length) * 10) / 10 : null;
+const title = isOnline
+  ? `本站检查：${name}节点在线情况（${r.date}）`
+  : isLatency
+    ? `本站实测：${name}节点延迟（${r.date}${r.location ? `，${r.location}` : ''}）`
+    : `本站实测：${name}节点测试（${r.date}）`;
+const hid = `${anchor}-h`;
+const peakText = r.peak == null ? '时段未注明' : r.peak ? '晚高峰时段' : '非晚高峰时段';
 ---
-<section class="section shice" id="shice" aria-labelledby="shice-h">
-  <h2 id="shice-h">{title}</h2>
+<section class="section shice" id={anchor} aria-labelledby={hid}>
+  <h2 id={hid}>{title}</h2>
   <p class="shice-meta">
-    <span>{isOnline ? '检查' : '测试'}时间：{r.date} {r.time}</span>
-    <span>{isOnline ? '检查方式' : '测试工具'}：{r.tool}</span>
-    <span class:list={['shice-peak', { off: !r.peak }]}>{r.peak ? '晚高峰时段' : '非晚高峰时段'}</span>
+    <span>{isOnline ? '检查' : '测试'}{isLatency ? '日期' : '时间'}：{r.date}{isLatency ? '' : ` ${r.time}`}</span>
+    {r.location && <span>测试地点与网络：{r.location}</span>}
+    {r.plan && <span>使用套餐：{r.plan}</span>}
+    <span>{isOnline ? '检查方式' : isLatency ? '测试方式' : '测试工具'}：{r.tool}</span>
+    <span class:list={['shice-peak', { off: !r.peak }]}>{peakText}</span>
   </p>
-  {isSummary && <p class="notice" role="note"><strong>图片说明：</strong>本节配图是站长根据测试结果整理的汇总图，不是测速工具导出的原始截图；测试在 {r.time} 进行，{r.peak ? '属于' : '不在'} 20:00–23:00 晚高峰。</p>}
+  {isSummary && (
+    <p class="notice" role="note">
+      <strong>图片说明：</strong>
+      {r.imageNote ?? `本节配图是站长根据测试结果整理的汇总图，不是测速工具导出的原始截图；测试在 ${r.time} 进行，${r.peak ? '属于' : '不在'} 20:00–23:00 晚高峰。`}
+    </p>
+  )}
   {isOnline
     ? <p>检查项目：{r.items.join('、')}。共 {totalNodes} 个节点，{totalOnline} 个在线。这类检查只看节点能否连上，不测延迟和速度。</p>
-    : <p>测试项目：{r.items.join('、')}。下表按{imgWord}汇总各地区结果{hasSpeed ? '（平均速度按截图数值计算，不含基本不可用的节点）' : ''}，完整逐节点结果见{imgWord}。</p>}
+    : isLatency
+      ? <p>测试项目：{r.items.join('、')}。共统计 {totalNodes} 个节点{overall != null && `，总平均 ${overall}ms`}；下载速度、上传速度本次未测。下表按{imgWord}汇总各地区结果。</p>
+      : <p>测试项目：{r.items.join('、')}。下表按{imgWord}汇总各地区结果{hasSpeed ? '（平均速度按截图数值计算，不含基本不可用的节点）' : ''}，完整逐节点结果见{imgWord}。</p>}
 
   {isOnline ? (
     <div class="table-wrap">
@@ -30,6 +55,23 @@ const title = isOnline ? `本站检查：${name}节点在线情况（${r.date}�
         <thead><tr><th>地区</th><th>节点数</th><th>在线</th><th>倍率</th><th>本次观察</th></tr></thead>
         <tbody>
           {r.regions.map((g) => <tr><td>{g.region}</td><td class="num">{g.nodes}</td><td class="num">{g.online} / {g.nodes}</td><td class="num">{g.rate}</td><td>{g.note}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  ) : isLatency ? (
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>地区</th><th>节点数</th><th>平均延迟</th><th>延迟范围</th><th>本次观察</th></tr></thead>
+        <tbody>
+          {r.regions.map((g) => (
+            <tr>
+              <td>{g.region}</td>
+              <td class="num">{g.nodes ?? '—'}</td>
+              <td class="num">{g.avgLatency}ms</td>
+              <td class="num">{g.latencyRange?.[0]}–{g.latencyRange?.[1]}ms</td>
+              <td style="white-space:normal;min-width:12em">{g.note}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
@@ -58,11 +100,28 @@ const title = isOnline ? `本站检查：${name}节点在线情况（${r.date}�
   <h3 class="sub-h">{isOnline ? '检查结论' : '测试结论'}</h3>
   <ul class="shice-findings">{r.findings.map((f) => <li>{f}</li>)}</ul>
 
+  {showNodes && r.regions.some((g) => g.values?.length) && (
+    <>
+      <h3 class="sub-h">逐节点数值（共 {allValues.length} 个）</h3>
+      <div class="shice-nodes">
+        {r.regions.filter((g) => g.values?.length).map((g) => (
+          <table class="cmp">
+            <caption>{g.region}：{g.values!.length} 个节点，平均 {g.avgLatency ?? g.avgTls}ms</caption>
+            <thead><tr><th>节点</th><th>延迟</th></tr></thead>
+            <tbody>{g.values!.map((v, i) => <tr><td>{g.region}{i + 1}</td><td class="num">{v}ms</td></tr>)}</tbody>
+          </table>
+        ))}
+      </div>
+    </>
+  )}
+
   <figure class:list={['shice-fig', { tall: r.height > r.width }]}>
     <a href={r.image} target="_blank" rel="noopener" aria-label={`在新窗口查看${isSummary ? '测试整理汇总图' : '测试截图原图'}`}>
       <img src={r.image} width={r.width} height={r.height} loading="lazy" decoding="async"
-        alt={`${name}节点${isOnline ? '在线检查' : '测试'}${imgWord}：${r.date} ${r.time}，${r.regions.map((g) => g.region).join('、')}节点的${r.items.slice(0, 4).join('、')}结果`} />
+        alt={isLatency
+          ? `${name}节点延迟${imgWord}：${r.date}，${r.location ?? ''}，${r.regions.map((g) => g.region).join('、')}共 ${totalNodes} 个节点的客户端延迟`
+          : `${name}节点${isOnline ? '在线检查' : '测试'}${imgWord}：${r.date} ${r.time}，${r.regions.map((g) => g.region).join('、')}节点的${r.items.slice(0, 4).join('、')}结果`} />
     </a>
-    <figcaption>{name}节点{isOnline ? '在线检查' : '测试'}{imgWord}（{r.date} {r.time}，点击查看大图）。{isSummary && '此图由站长根据测试结果整理，非测速工具原始截图。'}结果只代表这一次、这一个网络环境，实际使用可能因地区、运营商和时段不同而有差异。</figcaption>
+    <figcaption>{name}节点{isOnline ? '在线检查' : isLatency ? '延迟' : '测试'}{imgWord}（{r.date}{isLatency ? '' : ` ${r.time}`}，点击查看大图）。{isSummary && (r.imageNote ? '此图根据站长截图汇总排版，非原始截图。' : '此图由站长根据测试结果整理，非测速工具原始截图。')}结果只代表这一次、这一个网络环境，实际使用可能因地区、运营商和时段不同而有差异。</figcaption>
   </figure>
 </section>

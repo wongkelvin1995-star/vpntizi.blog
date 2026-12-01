@@ -16,7 +16,7 @@ topFourNotes:
 keywords: ["ChatGPT 机场推荐"]
 aliases: ["chatgpt", "openai", "gpt", "claude", "gemini", "ai", "人工智能", "不支持地区", "unsupported"]
 published: 2026-10-20
-updated: 2026-11-08
+updated: 2026-12-02
 related: ["liumeiti-jiesuo-jichang", "iepl-iplc-qubie", "dingyue-daoru-wenti"]
 faq:
   - q: "为什么提示“地区不支持”？"

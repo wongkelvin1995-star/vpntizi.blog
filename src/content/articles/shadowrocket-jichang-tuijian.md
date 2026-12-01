@@ -16,7 +16,7 @@ topFourNotes:
 keywords: ["Shadowrocket 机场推荐"]
 aliases: ["shadowrocket", "小火箭", "火箭", "ios", "iphone", "ipad", "苹果", "外区"]
 published: 2026-10-20
-updated: 2026-11-08
+updated: 2026-12-02
 related: ["shadowrocket-jiaocheng", "sing-box-jiaocheng", "dingyue-daoru-wenti"]
 faq:
   - q: "Shadowrocket 可以用 Clash 订阅吗？"

@@ -57,7 +57,7 @@ const yearOfEntry = a.plans.find((p) => p.name === entry.name && p.billing === '
         {payg && <>偶尔才用的话，“{short(payg.name)}”{gb(payg.trafficGB)} 流量包 {fmtCNY(payg.priceCNY, 0)}，用完为止，不按月清零。</>}
       </li>
     </ol>
-    {test && <p class="shice-note"><strong>本站实测：</strong>{test.date} 傍晚对灵动云{test.regions.map((g) => g.region).join('、')}节点做了延迟与流媒体、AI 解锁测试，香港平均 {test.regions[0].avgTls}ms、台湾 {test.regions[1].avgTls}ms，亚洲节点 YouTube 与 Netflix 测试项几乎全部通过。<a href={`${airportUrl(a)}#shice`}>查看测试截图与逐项结论</a></p>}
+    {test && test.kind === 'latency' && <p class="shice-note"><strong>本站实测：</strong>{test.date}，站长在{test.location}网络下用“{test.plan?.replace(/（.*/, '')}”套餐查看官方客户端的节点延迟，各地区平均：{test.regions.map((g) => `${g.region} ${g.avgLatency}ms`).join('、')}。这是客户端显示的延迟，不是下载速度，完整数据见<a href="/tizi-shice/">梯子实测专区</a>。</p>}
     <p class="caveat"><strong>购买前留意：</strong>通用订阅需要联系客服获取；历史检测中部分节点的 TikTok、Abema 未通过，用流媒体时请换节点测试。以上资料根据公开信息整理，价格以官网结算页为准，每GB 最低约 {fmtCNY(pricePerGB(S.bestPerGB!), 3)}。</p>
   </div>
 </article>

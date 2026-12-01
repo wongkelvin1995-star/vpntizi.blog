@@ -67,8 +67,8 @@ export const airports: Airport[] = [...data.airports].sort((a, b) => a.rank - b.
 /** 推荐类文章重点介绍的前四家 */
 export const topFour = airports.slice(0, 4);
 export const topFive = airports.slice(0, 5);
-/** 站长指定的精选机场（第五推荐之后展示，按此顺序） */
-export const PICK_IDS = ['yinxingren', 'feiv', 'tiziyun', 'wuyou', 'feiwei', 'weituyun', 'lingmao'] as const;
+/** 站长指定的精选机场（第 6–15 位，第五推荐之后展示，按此顺序；2026-12-02 按 V3.0 调整） */
+export const PICK_IDS = ['feiv', 'wavenet', 'yinxingren', 'tiziyun', 'wuyou', 'feiwei', 'quanqiuyun', 'weituyun', 'lingmao', 'flashleap'] as const;
 export const featuredPicks = PICK_IDS.map((id) => {
   const a = airports.find((x) => x.id === id);
   if (!a) throw new Error(`精选机场不存在：${id}`);

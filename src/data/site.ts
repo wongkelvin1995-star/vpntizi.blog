@@ -24,11 +24,27 @@ export const SITE = {
   googleVerification: '',
 };
 
+/** 主导航（2026-12-02 按 V3.0 调整为 9 个核心栏目） */
 export const NAV = [
   { href: '/', label: '首页' },
+  { href: '/tizi-tuijian/', label: '梯子推荐' },
+  { href: '/jichang-paihangbang/', label: '梯子排行' },
+  { href: '/wending-jichang-tuijian/', label: '稳定梯子' },
+  { href: '/pianyi-jichang-tuijian/', label: '便宜梯子' },
+  { href: '/#ch-plans', label: '套餐价格' },
+  { href: '/tools/kehuduan-xuanze/', label: '客户端' },
+  { href: '/tizi-shice/', label: '梯子实测' },
+  { href: '/jiaocheng/', label: '使用教程' },
+];
+
+/** 二级导航：原有栏目，收在“更多栏目”里，页脚也会列出 */
+/** 本站最近一次更新（上线）日期：首页、梯子排行、机场推荐、梯子实测页显示的“页面更新”都取这里；上线当天如不是这一天，改这一行 */
+export const SITE_UPDATED = '2026-12-02';
+/** 2026-12-02 → 2026年12月2日 */
+export const fmtCN = (d: string) => d.replace(/^(\d{4})-0?(\d{1,2})-0?(\d{1,2})$/, '$1年$2月$3日');
+
+export const NAV_MORE = [
   { href: '/jichang-tuijian/', label: '机场推荐' },
-  { href: '/jichang-paihangbang/', label: '完整榜单' },
-  { href: '/jiaocheng/', label: '客户端教程' },
   { href: '/zhishi/', label: '新手知识' },
   { href: '/wenzhang/', label: '全部文章' },
   { href: '/tools/', label: '实用工具' },
