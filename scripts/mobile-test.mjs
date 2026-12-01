@@ -132,7 +132,8 @@ for (const vp of VIEWPORTS) {
 }
 
 // ---------- 2. 触屏交互 ----------
-const NAV = ['/', '/jichang-tuijian/', '/jichang-paihangbang/', '/jiaocheng/', '/zhishi/', '/wenzhang/', '/tools/'];
+// 顶部导航（9 个核心栏目 + “更多栏目”里的 4 个，按页面顺序）；“套餐价格”是首页锚点，路径为 /
+const NAV = ['/', '/tizi-tuijian/', '/jichang-paihangbang/', '/wending-jichang-tuijian/', '/pianyi-jichang-tuijian/', '/', '/tools/kehuduan-xuanze/', '/tizi-shice/', '/jiaocheng/', '/jichang-tuijian/', '/zhishi/', '/wenzhang/', '/tools/'];
 const site = await import('../src/data/site.ts').catch(() => null);
 const affs = JSON.parse(readFileSync('src/data/airports.json', 'utf8')).airports;
 let interactions = 0;
