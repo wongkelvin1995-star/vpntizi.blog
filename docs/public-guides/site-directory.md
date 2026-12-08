@@ -35,7 +35,7 @@
 | 25 | [无忧](https://vpntizi.blog/jichang/wuyou/) | ¥19（100GB/月） | 1024GB | 资料整理于 2026-10-20 |
 | 26 | [灵猫](https://vpntizi.blog/jichang/lingmao/) | ¥25（150GB/月） | 300GB | 资料整理于 2026-10-20 |
 | 27 | [闪跃 FlashLeap](https://vpntizi.blog/jichang/flashleap/) | ¥24（150GB/月） | 1000GB | 资料整理于 2026-10-20 |
-| 28 | [飞为（Firefly）](https://vpntizi.blog/jichang/feiwei/) | ¥25（150GB/月） | 1000GB | 资料整理于 2026-10-20 |
+| 28 | [Firefly](https://vpntizi.blog/jichang/feiwei/) | ¥25（150GB/月） | 1000GB | 资料整理于 2026-10-20 |
 | 29 | [跨界云](https://vpntizi.blog/jichang/kuajie/) | ¥20（120GB/月） | 1800GB | 官网已核实 2026-10-20 |
 | 30 | [榴莲云](https://vpntizi.blog/jichang/liulianyun/) | ¥24（140GB/月） | 750GB | 资料整理于 2026-10-20 |
 | 31 | [闪电云](https://vpntizi.blog/jichang/shandianyun/) | ¥22（120GB/月） | 500GB | 资料整理于 2026-10-20 |

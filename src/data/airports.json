@@ -545,7 +545,7 @@
       "status": "pending",
       "sourceType": "third-party",
       "collectedAt": "2026-10-20",
-      "affUrl": "https://edp01.breezenetaff.com/#/?code=7zY9KCxp",
+      "affUrl": "https://edp01.breezenetaff.com/#/?code=eS6rgePR",
       "officialSite": "",
       "intro": "微风网络（Breeze / Breezenet）提供三网优化入口与 IPLC 专线，支持通用订阅，协议包括 Shadowsocks、VMess、Trojan。套餐标注不限速、不限同时在线设备，另有两档不限时流量包。",
       "plans": [
@@ -712,7 +712,7 @@
       "status": "pending",
       "sourceType": "third-party",
       "collectedAt": "2026-10-20",
-      "affUrl": "https://flycat1.flycatvipaff.cc/#/?code=AuJYgbpn",
+      "affUrl": "https://flycat1.flycatvipaff.cc/#/?code=5Z0h8iWs",
       "officialSite": "",
       "intro": "飞猫云主打 IEPL 专线，有自研客户端，也支持通用订阅，协议包括 Shadowsocks、Trojan、VLESS。周期套餐标注不限设备、高峰不降速，另有 1000GB 不限时流量包和独享原生 IP 定制套餐。",
       "plans": [
@@ -907,7 +907,7 @@
       "status": "pending",
       "sourceType": "third-party",
       "collectedAt": "2026-10-20",
-      "affUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=r0yLHfTq",
+      "affUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=9xplPtHj",
       "officialSite": "",
       "intro": "大佬云 2024 年开始运营，公开资料标注为 IEPL 专线，节点覆盖香港、日本、美国。套餐分为年付活动包、初云、凌云、御云三档周期套餐，另有两档不限时流量包；月付 ¥23 起（130GB/月），年付活动包 ¥96（每月 60GB）。",
       "plans": [
@@ -2498,7 +2498,7 @@
       "status": "pending",
       "sourceType": "third-party",
       "collectedAt": "2026-10-20",
-      "affUrl": "https://sswdh.gcvipaff.com/#/?code=cFVyXgfb",
+      "affUrl": "https://sswdh.gcvipaff.com/#/?code=BeEIuMLA",
       "officialSite": "",
       "intro": "全球云主打专线出口（IPLC/IEPL）与 BGP 智能路由，协议为 Shadowsocks，支持通用订阅。节点地区覆盖亚洲、欧洲多国，另有三档不限时流量包。",
       "plans": [
@@ -4504,7 +4504,7 @@
     {
       "id": "feiwei",
       "rank": 11,
-      "name": "飞为（Firefly）",
+      "name": "Firefly",
       "nameEn": "Firefly",
       "aliases": [
         "飞为",
@@ -4513,9 +4513,9 @@
       "status": "pending",
       "sourceType": "third-party",
       "collectedAt": "2026-10-20",
-      "affUrl": "https://vip02.fireflyaff.com/#/?code=ChuJcdvd",
+      "affUrl": "https://vip02.fireflyaff.com/#/?code=NmnPYVpg",
       "officialSite": "",
-      "intro": "飞为（Firefly）采用 IPLC 线路与 VLESS 协议，资料称团队有 8 年行业经验，公开说明全节点不限速，另有 100GB 不限时套餐。",
+      "intro": "Firefly（原名飞为）采用 IPLC 线路与 VLESS 协议，资料称团队有 8 年行业经验，公开说明全节点不限速，另有 100GB 不限时套餐。",
       "plans": [
         {
           "name": "年付版",

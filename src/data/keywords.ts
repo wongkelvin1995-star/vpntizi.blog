@@ -84,7 +84,7 @@ export const KEYWORD_MAP: KeywordTarget[] = [
   { keyword: '无忧', core: '无忧', url: '/jichang/wuyou/', intent: '品牌词：无忧怎么样、价格、注册入口' },
   { keyword: '灵猫', core: '灵猫', url: '/jichang/lingmao/', intent: '品牌词：灵猫怎么样、价格、注册入口' },
   { keyword: '闪跃', core: '闪跃', url: '/jichang/flashleap/', intent: '品牌词：闪跃怎么样、价格、注册入口' },
-  { keyword: '飞为', core: '飞为', url: '/jichang/feiwei/', intent: '品牌词：飞为怎么样、价格、注册入口' },
+  { keyword: 'Firefly', core: 'Firefly', url: '/jichang/feiwei/', intent: '品牌词：Firefly（原名飞为）怎么样、价格、注册入口' },
   { keyword: '跨界云', core: '跨界云', url: '/jichang/kuajie/', intent: '品牌词：跨界云怎么样、价格、注册入口' },
   { keyword: '榴莲云', core: '榴莲云', url: '/jichang/liulianyun/', intent: '品牌词：榴莲云怎么样、价格、注册入口' },
   { keyword: '闪电云', core: '闪电云', url: '/jichang/shandianyun/', intent: '品牌词：闪电云怎么样、价格、注册入口' },
