@@ -1,7 +1,7 @@
 ---
-title: "翻墙VPN推荐2026：商业VPN和机场怎么选"
-h1: "翻墙 VPN 推荐 2026：商业 VPN 还是机场？"
-description: "2026 翻墙 VPN 怎么选：Astrill、ExpressVPN、Surfshark 等商业 VPN 适合短期来华，长期在国内用机场更便宜。附商业 VPN 和机场的区别、为什么多数人长期用机场、快连（LetsVPN）停运说明、价格差距与按场景选择表。"
+title: "翻墙VPN推荐2027：商业VPN和机场怎么选"
+h1: "翻墙 VPN 推荐 2027：商业 VPN 还是机场？"
+description: "2027 翻墙 VPN 怎么选：Astrill、ExpressVPN、Surfshark 等商业 VPN 适合短期来华，长期在国内用机场更便宜。附商业 VPN 和机场的区别、为什么多数人长期用机场、快连（LetsVPN）停运说明、价格差距与按场景选择表。"
 category: recommend
 showTopFour: true
 topFourNotes:
@@ -16,7 +16,7 @@ summary:
 keywords: ["VPN 推荐", "翻墙 VPN"]
 aliases: ["vpn推荐", "翻墙vpn", "astrill", "expressvpn", "surfshark", "快连", "letsvpn", "商业vpn", "中国能用的vpn"]
 published: 2026-10-20
-updated: 2026-11-08
+updated: 2026-12-16
 related: ["vpn-jichang-qubie", "mianfei-vpn", "tizi-tuijian", "yinsi-anquan-falv"]
 faq:
   - q: "在国外好用的 VPN，回国为什么连不上？"
@@ -42,7 +42,7 @@ faq:
 
 原理上的区别见 [VPN 和机场有什么区别](/vpn-jichang-qubie/)。
 
-## 2026 年还常被提到的三款商业 VPN
+## 目前还常被提到的三款商业 VPN
 
 以下信息来自公开资料，本站与这三家没有合作，价格和可用性变化很快，请以官网为准。
 
